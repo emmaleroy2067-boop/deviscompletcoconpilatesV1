@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EM'MACOM - Proposition pour Cocon Pilates</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --eau:#8fd3c9;--eau-deep:#5bb4a8;--eau-pale:#e3f3f0;
+  --peche:#ffb59e;--peche-deep:#f08a6e;--peche-pale:#ffe9e1;
+  --ink:#1f2b35;--ink-soft:#4a5862;--muted:#8a97a0;
+  --line:#e7ecee;--bg:#f7faf9;--white:#ffffff;
+  --lavande:#c9c5f0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.65}
+::selection{background:var(--eau);color:var(--white)}
+h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
+
+/* NAV */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(247,250,249,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--eau),var(--peche));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:.85rem}
+.brand em{font-style:normal;color:var(--eau-deep)}
+.nav-actions{display:flex;align-items:center;gap:1.4rem}
+.nav-link{font-size:.82rem;color:var(--ink-soft);text-decoration:none;font-weight:400;transition:color .2s}
+.nav-link:hover{color:var(--eau-deep)}
+.btn-dl{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--white);border:none;padding:.65rem 1.3rem;border-radius:9px;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:transform .2s,background .2s}
+.btn-dl:hover{background:var(--eau-deep);transform:translateY(-1px)}
+.btn-dl svg{width:15px;height:15px}
+
+/* WRAP */
+.wrap{max-width:1100px;margin:0 auto;padding:0 2rem}
+
+/* HERO */
+.hero{padding:9rem 0 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:-100px;right:-100px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--eau-pale),transparent 68%);z-index:0}
+.hero-bg2{position:absolute;bottom:-120px;left:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,var(--peche-pale),transparent 68%);z-index:0}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;background:var(--white);border:1px solid var(--line);padding:.45rem 1rem;border-radius:30px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--eau-deep);font-weight:500;margin-bottom:1.8rem}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--peche-deep)}
+.hero h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin-bottom:1.4rem}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:'';position:absolute;left:-2px;right:-2px;bottom:6px;height:12px;background:var(--peche);opacity:.45;z-index:-1;border-radius:2px}
+.hero-lead{font-size:1.1rem;color:var(--ink-soft);max-width:560px;margin-bottom:2.4rem}
+.hero-meta{display:flex;gap:2.5rem;flex-wrap:wrap}
+.hero-meta-item{}
+.hero-meta-item .hm-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.hero-meta-item .hm-value{font-family:'Sora',sans-serif;font-size:1rem;font-weight:500;color:var(--ink)}
+
+/* SECTION SHARED */
+.section{padding:4.5rem 0}
+.section-tag{display:inline-block;font-family:'Sora',sans-serif;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--eau-deep);font-weight:600;margin-bottom:.8rem}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin-bottom:1rem}
+.section-sub{font-size:1.02rem;color:var(--ink-soft);max-width:620px;margin-bottom:3rem}
+
+/* MOCKUPS */
+.mockups{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.mock-card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.mock-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(31,43,53,.1)}
+.browser{background:#eef2f3;padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot-r{background:#ff6058}.dot-y{background:#ffbd2e}.dot-g{background:#28c840}
+.browser-url{flex:1;margin-left:.8rem;background:var(--white);border-radius:6px;padding:.35rem .9rem;font-size:.72rem;color:var(--muted);font-family:'Sora',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-frame{position:relative;height:340px;overflow:hidden;background:var(--bg)}
+.mock-frame iframe{position:absolute;top:0;left:0;width:200%;height:680px;border:none;transform:scale(.5);transform-origin:top left;pointer-events:none}
+.mock-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,transparent 60%,rgba(31,43,53,.04));display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.4rem;opacity:0;transition:opacity .3s;cursor:pointer}
+.mock-card:hover .mock-overlay{opacity:1}
+.mock-open{background:var(--ink);color:var(--white);padding:.7rem 1.5rem;border-radius:10px;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:500;display:inline-flex;align-items:center;gap:.5rem}
+.mock-open svg{width:14px;height:14px}
+.mock-body{padding:1.5rem}
+.mock-label{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem}
+.label-eau{background:var(--eau-pale);color:var(--eau-deep)}
+.label-peche{background:var(--peche-pale);color:var(--peche-deep)}
+.mock-body h3{font-size:1.3rem;font-weight:600;margin-bottom:.5rem}
+.mock-body p{font-size:.9rem;color:var(--ink-soft)}
+.mock-cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;font-family:'Sora',sans-serif;font-size:.85rem;font-weight:500;color:var(--eau-deep);text-decoration:none}
+.mock-cta svg{width:14px;height:14px;transition:transform .2s}
+.mock-cta:hover svg{transform:translateX(3px)}
+
+/* DEVIS */
+.devis-intro{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:2.2rem;margin-bottom:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.party h4{font-family:'Sora',sans-serif;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;font-weight:600}
+.party .p-name{font-family:'Sora',sans-serif;font-size:1.15rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
+.party .p-line{font-size:.88rem;color:var(--ink-soft);margin-bottom:.15rem}
+.party-r{border-left:1px solid var(--line);padding-left:2rem}
+
+.devis-group{margin-bottom:2.5rem}
+.dg-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem}
+.dg-num{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--eau),var(--eau-deep));color:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;flex-shrink:0}
+.dg-head.peche .dg-num{background:linear-gradient(135deg,var(--peche),var(--peche-deep))}
+.dg-head.lav .dg-num{background:linear-gradient(135deg,var(--lavande),#9b95e0)}
+.dg-head h3{font-size:1.35rem;font-weight:600}
+.dg-head .dg-tag{margin-left:auto;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+.line-item{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.6rem;margin-bottom:.8rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:start;transition:border-color .2s}
+.line-item:hover{border-color:var(--eau)}
+.li-main h4{font-family:'Sora',sans-serif;font-size:1.05rem;font-weight:600;margin-bottom:.4rem;display:flex;align-items:center;gap:.6rem}
+.li-main p{font-size:.88rem;color:var(--ink-soft);line-height:1.6}
+.li-main .li-detail{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.li-chip{font-size:.72rem;background:var(--bg);border:1px solid var(--line);padding:.25rem .7rem;border-radius:20px;color:var(--ink-soft)}
+.li-price{text-align:right;white-space:nowrap}
+.li-price .lp-amount{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:var(--ink);line-height:1}
+.li-price .lp-unit{font-size:.74rem;color:var(--muted);margin-top:.3rem}
+.li-price .lp-type{display:inline-block;margin-top:.5rem;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:.2rem .6rem;border-radius:6px}
+.type-once{background:var(--eau-pale);color:var(--eau-deep)}
+.type-rec{background:var(--peche-pale);color:var(--peche-deep)}
+.type-ext{background:#f0eefb;color:#7b73d4}
+
+/* CALLOUT */
+.callout{background:var(--eau-pale);border:1px solid var(--eau);border-radius:14px;padding:1.3rem 1.5rem;display:flex;gap:1rem;margin-bottom:.8rem}
+.callout-icon{width:34px;height:34px;border-radius:9px;background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--eau-deep)}
+.callout-icon svg{width:18px;height:18px}
+.callout h4{font-family:'Sora',sans-serif;font-size:.95rem;font-weight:600;margin-bottom:.3rem}
+.callout p{font-size:.86rem;color:var(--ink-soft);line-height:1.6}
+.callout.peche{background:var(--peche-pale);border-color:var(--peche)}
+.callout.peche .callout-icon{color:var(--peche-deep)}
+
+/* TOTALS */
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+.total-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.8rem;position:relative;overflow:hidden}
+.total-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.total-card.once::before{background:linear-gradient(90deg,var(--eau),var(--eau-deep))}
+.total-card.rec::before{background:linear-gradient(90deg,var(--peche),var(--peche-deep))}
+.tc-label{font-family:'Sora',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:1rem}
+.tc-rows{margin-bottom:1.2rem}
+.tc-row{display:flex;justify-content:space-between;padding:.5rem 0;font-size:.88rem;color:var(--ink-soft);border-bottom:1px dashed var(--line)}
+.tc-row:last-child{border-bottom:none}
+.tc-row strong{color:var(--ink);font-weight:500}
+.tc-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:1rem;border-top:2px solid var(--ink)}
+.tc-total span{font-family:'Sora',sans-serif;font-weight:500;font-size:.9rem}
+.tc-total .tc-big{font-size:2rem;font-weight:700;color:var(--ink)}
+.tc-note{font-size:.74rem;color:var(--muted);margin-top:.8rem;line-height:1.5}
+
+/* BUDGET ADS BOX */
+.ads-budget{background:linear-gradient(135deg,#fff,var(--peche-pale));border:1px solid var(--peche);border-radius:16px;padding:1.6rem;margin-top:.8rem}
+.ads-budget h4{font-family:'Sora',sans-serif;font-size:1rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.ads-phases{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ads-phase{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:1.1rem}
+.ads-phase .ap-when{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--peche-deep);font-weight:600;margin-bottom:.5rem}
+.ads-phase .ap-amount{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:var(--ink)}
+.ads-phase .ap-amount small{font-size:.78rem;font-weight:400;color:var(--muted)}
+.ads-phase .ap-desc{font-size:.78rem;color:var(--ink-soft);margin-top:.4rem}
+
+/* FOOTER CTA */
+.final{background:var(--ink);border-radius:24px;padding:3.5rem;text-align:center;position:relative;overflow:hidden;margin:2rem 0 4rem}
+.final::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(143,211,201,.25),transparent 70%)}
+.final::after{content:'';position:absolute;bottom:-90px;left:-50px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,181,158,.2),transparent 70%)}
+.final-inner{position:relative;z-index:1}
+.final h2{color:var(--white);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:600;margin-bottom:1rem}
+.final p{color:rgba(255,255,255,.7);font-size:1.02rem;max-width:520px;margin:0 auto 2rem}
+.final-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-light{background:var(--white);color:var(--ink);border:none;padding:1rem 2rem;border-radius:11px;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:transform .2s;display:inline-flex;align-items:center;gap:.6rem}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-ghost-l{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.3);padding:1rem 2rem;border-radius:11px;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;transition:border-color .2s}
+.btn-ghost-l:hover{border-color:rgba(255,255,255,.7)}
+
+/* PAGE FOOTER */
+.pfoot{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+.pfoot strong{color:var(--ink-soft);font-weight:500}
+
+/* VALIDITY */
+.validity{background:var(--white);border:1px dashed var(--line);border-radius:12px;padding:1.2rem 1.5rem;font-size:.82rem;color:var(--ink-soft);margin-top:2rem;display:flex;gap:.8rem;align-items:flex-start}
+.validity svg{width:18px;height:18px;color:var(--eau-deep);flex-shrink:0;margin-top:1px}
+
+@media(max-width:860px){
+  .topnav{padding:1rem 1.2rem}
+  .nav-link{display:none}
+  .wrap{padding:0 1.2rem}
+  .mockups{grid-template-columns:1fr}
+  .devis-intro{grid-template-columns:1fr;gap:1.5rem}
+  .party-r{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:1.5rem}
+  .totals{grid-template-columns:1fr}
+  .ads-phases{grid-template-columns:1fr}
+  .line-item{grid-template-columns:1fr;gap:1rem}
+  .li-price{text-align:left}
+  .final{padding:2.5rem 1.5rem}
+}
+
+/* PDF MODE */
+.pdf-mode .topnav,.pdf-mode .mock-overlay,.pdf-mode .final-actions{display:none!important}
+.pdf-mode .mock-frame iframe{display:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a href="#" class="brand">
+    <span class="brand-mark">E</span>
+    EM<em>'</em>MACOM
+  </a>
+  <div class="nav-actions">
+    <a href="#apercu" class="nav-link">Aperçus</a>
+    <a href="#devis" class="nav-link">Le devis</a>
+    <a href="#visibilite" class="nav-link">Visibilité</a>
+    <button class="btn-dl" onclick="downloadPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Télécharger en PDF
+    </button>
+  </div>
+</nav>
+
+<div id="devisContent">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg2"></div>
+  <div class="wrap hero-inner">
+    <h1>Une plateforme complète<br/>pour <span class="hl">Cocon Pilates</span></h1>
+    <p class="hero-lead">Un site élégant pour les clientes, un espace de gestion sur mesure pour l'institut, et l'accompagnement nécessaire pour assurer la visibilité en ligne dès l'ouverture. Voici le détail de la proposition, poste par poste.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hm-label">Préparé pour</div>
+        <div class="hm-value">Emma - Cocon Pilates</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hm-label">Par</div>
+        <div class="hm-value">Emma Leroy - EM'MACOM</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hm-label">Lieu</div>
+        <div class="hm-value">Bagnols-sur-Cèze (30)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MOCKUPS -->
+<section class="section" id="apercu">
+  <div class="wrap">
+    <span class="section-tag">Aperçu des interfaces</span>
+    <h2 class="section-title">Vos deux interfaces</h2>
+    <p class="section-sub">Cliquez sur chaque écran pour le découvrir en grand. Il s'agit de maquettes destinées à se projeter : la mise en page, les couleurs et les contenus restent entièrement ajustables.</p>
+
+    <div class="mockups">
+      <!-- SITE CLIENT -->
+      <div class="mock-card">
+        <div class="browser">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <div class="browser-url">coconpilates-v1.vercel.app</div>
+        </div>
+        <div class="mock-frame">
+          <iframe src="https://coconpilates-v1.vercel.app/" title="Site client Cocon Pilates" loading="lazy" scrolling="no"></iframe>
+          <a class="mock-overlay" href="https://coconpilates-v1.vercel.app/" target="_blank" rel="noopener">
+            <span class="mock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Voir en grand</span>
+          </a>
+        </div>
+        <div class="mock-body">
+          <span class="mock-label label-eau">Espace clientes</span>
+          <h3>Le site public</h3>
+          <p>La vitrine de l'institut : présentation, cours, coffee shop et réservation en ligne, dans un design conçu pour donner envie de réserver.</p>
+          <a class="mock-cta" href="https://coconpilates-v1.vercel.app/" target="_blank" rel="noopener">Explorer le site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- BACK OFFICE -->
+      <div class="mock-card">
+        <div class="browser">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <div class="browser-url">coconpilatesgestion.vercel.app</div>
+        </div>
+        <div class="mock-frame">
+          <iframe src="https://coconpilatesgestion.vercel.app/" title="Espace de gestion Cocon Pilates" loading="lazy" scrolling="no"></iframe>
+          <a class="mock-overlay" href="https://coconpilatesgestion.vercel.app/" target="_blank" rel="noopener">
+            <span class="mock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Voir en grand</span>
+          </a>
+        </div>
+        <div class="mock-body">
+          <span class="mock-label label-peche">Espace gérante</span>
+          <h3>L'espace de gestion</h3>
+          <p>L'outil de gestion quotidien : agenda, réservations, fiches clientes, caisse et statistiques, réunis au même endroit, accessibles sur ordinateur comme sur tablette.</p>
+          <a class="mock-cta" href="https://coconpilatesgestion.vercel.app/" target="_blank" rel="noopener">Explorer l'espace de gestion
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS -->
+<section class="section" id="devis">
+  <div class="wrap">
+    <span class="section-tag">Le devis détaillé</span>
+    <h2 class="section-title">Chaque poste, expliqué simplement</h2>
+    <p class="section-sub">Chaque ligne précise ce qui est compris et pour quel usage. Les montants sont nets de TVA (auto-entreprise en franchise en base, art. 293 B du CGI).</p>
+
+    <!-- PARTIES -->
+    <div class="devis-intro">
+      <div class="party">
+        <h4>Prestataire</h4>
+        <div class="p-name">Emma Leroy - EM'MACOM</div>
+        <div class="p-line">Création de sites & communication digitale</div>
+        <div class="p-line">SIRET : 979 799 350 00017</div>
+        <div class="p-line">emmaleroypro34@gmail.fr</div>
+        <div class="p-line">07 69 90 77 43</div>
+      </div>
+      <div class="party party-r">
+        <h4>Client</h4>
+        <div class="p-name">Cocon Pilates</div>
+        <div class="p-line">Représentée par Emma</div>
+        <div class="p-line">Institut Pilates & Coffee</div>
+        <div class="p-line">Bagnols-sur-Cèze (30200)</div>
+        <div class="p-line">Ouverture automne 2026</div>
+      </div>
+    </div>
+
+    <!-- GROUPE 1 : CREATION -->
+    <div class="devis-group">
+      <div class="dg-head">
+        <span class="dg-num">1</span>
+        <h3>La création</h3>
+        <span class="dg-tag">Paiement unique</span>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>Site internet clientes</h4>
+          <p>Le site vitrine complet : présentation de l'institut, des cours et du coffee shop, avec un module de réservation en ligne. Un design original « parcours en 5 temps », des animations douces et une navigation pensée pour donner envie de réserver. Entièrement adapté au mobile, à la tablette et à l'ordinateur.</p>
+          <div class="li-detail">
+            <span class="li-chip">Design sur mesure</span>
+            <span class="li-chip">Réservation intégrée</span>
+            <span class="li-chip">100% responsive</span>
+            <span class="li-chip">Animations premium</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">1 200 €</div>
+          <div class="lp-unit">forfait</div>
+          <span class="lp-type type-once">Une fois</span>
+        </div>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>Espace de gestion (back-office)</h4>
+          <p>Votre logiciel sur mesure, accessible depuis n'importe quel appareil. Il réunit cinq écrans : un tableau de bord d'accueil, un agenda des réservations, les fiches clientes, une caisse pour encaisser au comptoir (cours et coffee) et des statistiques. Conçu pour être simple à prendre en main, même sans être à l'aise avec l'informatique.</p>
+          <div class="li-detail">
+            <span class="li-chip">Agenda & réservations</span>
+            <span class="li-chip">Fiches clientes</span>
+            <span class="li-chip">Caisse intégrée</span>
+            <span class="li-chip">Statistiques</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">900 €</div>
+          <div class="lp-unit">forfait</div>
+          <span class="lp-type type-once">Une fois</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUPE 2 : VIE DU SITE -->
+    <div class="devis-group">
+      <div class="dg-head peche">
+        <span class="dg-num">2</span>
+        <h3>La vie de la plateforme</h3>
+        <span class="dg-tag">Abonnements</span>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>Hébergement géré</h4>
+          <p>L'ensemble des éléments qui permettent à la plateforme de <strong>rester accessible en permanence</strong> : le serveur qui héberge le site et l'espace de gestion, le nom de domaine (l'adresse www), le certificat de sécurité (SSL), les sauvegardes régulières et la surveillance du bon fonctionnement. Aucune gestion technique n'est requise de votre part, cette partie est entièrement prise en charge.</p>
+          <div class="li-detail">
+            <span class="li-chip">Nom de domaine inclus</span>
+            <span class="li-chip">Certificat sécurité (SSL)</span>
+            <span class="li-chip">Sauvegardes</span>
+            <span class="li-chip">Supervision</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">240 €</div>
+          <div class="lp-unit">par an (20 €/mois)</div>
+          <span class="lp-type type-rec">Annuel</span>
+        </div>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>Maintenance & modifications</h4>
+          <p>Le temps de travail consacré au <strong>suivi et à l'évolution</strong> de la plateforme : mises à jour techniques, corrections éventuelles et, surtout, l'ensemble des modifications courantes - changement de tarif, ajout d'un cours, mise à jour d'une photo ou d'un texte, ajustement d'un horaire. Ces demandes sont traitées sans facturation supplémentaire.</p>
+          <div class="li-detail">
+            <span class="li-chip">Mises à jour techniques</span>
+            <span class="li-chip">Modifs de contenu</span>
+            <span class="li-chip">Corrections incluses</span>
+            <span class="li-chip">Support prioritaire</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">45 €</div>
+          <div class="lp-unit">par mois (540 €/an)</div>
+          <span class="lp-type type-rec">Mensuel</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div>
+          <h4>Pourquoi deux lignes distinctes ?</h4>
+          <p>Par souci de transparence. L'hébergement correspond au maintien en ligne de la plateforme (la partie strictement technique). La maintenance correspond au suivi actif et aux modifications. Deux services distincts, deux montants clairs, pour une lisibilité totale de ce qui est facturé.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUPE 3 : MATERIEL -->
+    <div class="devis-group">
+      <div class="dg-head lav">
+        <span class="dg-num">3</span>
+        <h3>Le matériel</h3>
+        <span class="dg-tag">Paiement unique</span>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>iPad Air pour la caisse</h4>
+          <p>Pour faire fonctionner l'espace de gestion au comptoir, une tablette dédiée est recommandée : le dernier iPad Air (modèle 2026, 11 pouces, 128 Go), suffisamment performant et durable pour un usage quotidien sur plusieurs années, avec un support sécurisé et une coque de protection. Le prix indiqué correspond au neuf chez Apple ; le même modèle est disponible à moindre coût en reconditionné sur Back Market, pour une qualité équivalente.</p>
+          <div class="li-detail">
+            <span class="li-chip">iPad Air 11" M4 (2026)</span>
+            <span class="li-chip">128 Go</span>
+            <span class="li-chip">Support comptoir</span>
+            <span class="li-chip">Coque de protection</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">750 €</div>
+          <div class="lp-unit">iPad + accessoires</div>
+          <span class="lp-type type-ext">Matériel</span>
+        </div>
+      </div>
+      <div class="callout peche">
+        <div class="callout-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <h4>Une option plus économique</h4>
+          <p>L'iPad est facturé à son prix réel, sans marge ajoutée (669 € prix Apple officiel + environ 80 € de support et coque). L'option reconditionnée Back Market permet de réduire ce budget tout en conservant un appareil fiable et performant.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISIBILITE -->
+<section class="section" id="visibilite">
+  <div class="wrap">
+    <span class="section-tag">Être trouvée en ligne</span>
+    <h2 class="section-title">La visibilité, dès l'ouverture</h2>
+    <p class="section-sub">Avoir un beau site ne suffit pas : encore faut-il que les habitantes de Bagnols-sur-Cèze et des environs vous trouvent. Deux leviers complémentaires, l'un gratuit et durable, l'autre payant et immédiat.</p>
+
+    <!-- SEO -->
+    <div class="devis-group">
+      <div class="dg-head">
+        <span class="dg-num">4</span>
+        <h3>Référencement naturel (SEO)</h3>
+        <span class="dg-tag">Le levier durable</span>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>Optimisation & articles de blog</h4>
+          <p>Le référencement naturel permet d'apparaître <strong>sans publicité</strong> dans Google lorsqu'une personne recherche « pilates Bagnols-sur-Cèze » ou « coffee shop bien-être ». La prestation comprend l'optimisation technique du site (vitesse, balises, structure) puis la rédaction de <strong>4 articles de blog</strong> ciblés, qui répondent aux recherches des futures clientes et améliorent durablement le positionnement du site.</p>
+          <div class="li-detail">
+            <span class="li-chip">Optimisation technique</span>
+            <span class="li-chip">4 articles rédigés</span>
+            <span class="li-chip">Mots-clés locaux</span>
+            <span class="li-chip">Fiche Google Business</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">480 €</div>
+          <div class="lp-unit">mise en place</div>
+          <span class="lp-type type-once">Une fois</span>
+        </div>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>Suivi SEO (optionnel)</h4>
+          <p>Pour renforcer la visibilité dans le temps : un nouvel article de blog chaque mois, le suivi du positionnement dans Google et des ajustements réguliers. Recommandé une fois l'institut ouvert, afin d'installer durablement la présence en ligne. Sans engagement, activable à tout moment.</p>
+          <div class="li-detail">
+            <span class="li-chip">1 article / mois</span>
+            <span class="li-chip">Suivi positions</span>
+            <span class="li-chip">Sans engagement</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">90 €</div>
+          <div class="lp-unit">par mois - optionnel</div>
+          <span class="lp-type type-rec">Mensuel</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE ADS -->
+    <div class="devis-group">
+      <div class="dg-head peche">
+        <span class="dg-num">5</span>
+        <h3>Référencement payant (Google Ads)</h3>
+        <span class="dg-tag">Le levier immédiat</span>
+      </div>
+
+      <div class="line-item">
+        <div class="li-main">
+          <h4>Création & gestion des campagnes</h4>
+          <p>Les annonces Google Ads apparaissent <strong>en tête des résultats</strong> de recherche, de façon immédiate. C'est un levier particulièrement adapté à la période d'ouverture, le temps que le référencement naturel prenne le relais. La prestation comprend la création des campagnes, la rédaction des annonces, un ciblage précis de la zone (Bagnols-sur-Cèze et 30 km alentour) et un suivi hebdomadaire. Ce montant correspond aux <strong>honoraires de gestion</strong>.</p>
+          <div class="li-detail">
+            <span class="li-chip">Création des campagnes</span>
+            <span class="li-chip">Ciblage local précis</span>
+            <span class="li-chip">Suivi hebdomadaire</span>
+            <span class="li-chip">Rapport mensuel</span>
+          </div>
+        </div>
+        <div class="li-price">
+          <div class="lp-amount">190 €</div>
+          <div class="lp-unit">par mois (honoraires)</div>
+          <span class="lp-type type-rec">Mensuel</span>
+        </div>
+      </div>
+
+      <!-- BUDGET ADS -->
+      <div class="ads-budget">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--peche-deep)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Budget publicitaire versé à Google
+        </h4>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin-bottom:1.2rem">Ce budget n'est pas une rémunération : il est versé directement à Google et finance l'affichage des annonces. Il reste transparent et ajustable à tout moment. Pour une ville comme Bagnols-sur-Cèze, où la concurrence est faible, un budget mesuré suffit. Recommandation :</p>
+        <div class="ads-phases">
+          <div class="ads-phase">
+            <div class="ap-when">Lancement - 3 premiers mois</div>
+            <div class="ap-amount">200 € <small>/ mois</small></div>
+            <div class="ap-desc">Pour marquer fort l'ouverture et capter un maximum de recherches locales.</div>
+          </div>
+          <div class="ads-phase">
+            <div class="ap-when">Ensuite - rythme de croisière</div>
+            <div class="ap-amount">120 € <small>/ mois</small></div>
+            <div class="ap-desc">Une présence constante et suffisante, une fois la notoriété installée.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOTAUX -->
+<section class="section">
+  <div class="wrap">
+    <span class="section-tag">Récapitulatif</span>
+    <h2 class="section-title">Ce que ça représente</h2>
+    <p class="section-sub">Pour plus de clarté, la proposition distingue les prestations réglées une seule fois (le démarrage du projet) de celles qui reviennent chaque mois ou chaque année (le fonctionnement de la plateforme).</p>
+
+    <div class="totals">
+      <!-- ONE SHOT -->
+      <div class="total-card once">
+        <div class="tc-label">Au démarrage - une seule fois</div>
+        <div class="tc-rows">
+          <div class="tc-row"><span>Site internet clientes</span><strong>1 200 €</strong></div>
+          <div class="tc-row"><span>Espace de gestion</span><strong>900 €</strong></div>
+          <div class="tc-row"><span>Mise en place SEO + 4 articles</span><strong>480 €</strong></div>
+          <div class="tc-row"><span>iPad Air + accessoires</span><strong>750 €</strong></div>
+        </div>
+        <div class="tc-total">
+          <span>Total démarrage</span>
+          <span class="tc-big">3 330 €</span>
+        </div>
+        <p class="tc-note">Paiement unique. Possibilité d'échelonner en plusieurs fois - à voir ensemble.</p>
+      </div>
+
+      <!-- RECURRENT -->
+      <div class="total-card rec">
+        <div class="tc-label">Le fonctionnement - récurrent</div>
+        <div class="tc-rows">
+          <div class="tc-row"><span>Hébergement géré</span><strong>240 €/an</strong></div>
+          <div class="tc-row"><span>Maintenance & modifications</span><strong>45 €/mois</strong></div>
+          <div class="tc-row"><span>Gestion Google Ads (honoraires)</span><strong>190 €/mois</strong></div>
+          <div class="tc-row"><span>Budget pub Google (croisière)</span><strong>120 €/mois</strong></div>
+          <div class="tc-row"><span>Suivi SEO mensuel (optionnel)</span><strong>90 €/mois</strong></div>
+        </div>
+        <div class="tc-total">
+          <span>Par mois (hors options)</span>
+          <span class="tc-big">355 €</span>
+        </div>
+        <p class="tc-note">Soit hébergement (20 €) + maintenance (45 €) + Ads honoraires (190 €) + budget pub (120 €). Le suivi SEO est en plus si souhaité.</p>
+      </div>
+    </div>
+
+    <div class="validity">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div><strong>Validité du devis :</strong> 30 jours à compter de la date d'émission. TVA non applicable, art. 293 B du CGI (auto-entreprise en franchise en base de TVA). Les budgets publicitaires versés à Google sont indicatifs et ajustables à tout moment selon les résultats.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section">
+  <div class="wrap">
+    <div class="final">
+      <div class="final-inner">
+        <h2>Lancer le projet Cocon Pilates</h2>
+        <p>Je reste à votre disposition pour ajuster cette proposition, répondre à vos questions ou convenir d'une date de démarrage.</p>
+        <div class="final-actions">
+          <button class="btn-light" onclick="downloadPDF()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger le devis en PDF
+          </button>
+          <a class="btn-ghost-l" href="mailto:emmaleroypro34@gmail.fr">Me contacter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- PAGE FOOTER -->
+<footer class="pfoot">
+  <strong>EM'MACOM</strong> - Emma Leroy · SIRET 979 799 350 00017 · emmaleroypro34@gmail.fr · 07 69 90 77 43<br/>
+  Proposition établie pour Cocon Pilates · Bagnols-sur-Cèze · 2026
+</footer>
+
+<script>
+function downloadPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
+  const W = doc.internal.pageSize.getWidth();   // 210
+  const M = 14;                                  // marge
+  const RIGHT = W - M;
+
+  // Palette EM'MACOM
+  const eau   = [91,180,168];
+  const eauD  = [60,140,130];
+  const peche = [240,138,110];
+  const ink   = [31,43,53];
+  const soft  = [74,88,98];
+  const muted = [138,151,160];
+  const lineC = [225,231,233];
+  const eauPale = [227,243,240];
+  const pechePale = [255,233,225];
+
+  // ── EN-TÊTE ──
+  doc.setFillColor(...ink);
+  doc.rect(0, 0, W, 34, 'F');
+  // petit carré dégradé (simulé par 2 carrés)
+  doc.setFillColor(...eau);
+  doc.roundedRect(M, 11, 11, 11, 2, 2, 'F');
+  doc.setFillColor(...peche);
+  doc.roundedRect(M+5.5, 11, 5.5, 11, 2, 2, 'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(255,255,255);
+  doc.text("EM'MACOM", M+15, 19);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(200,210,214);
+  doc.text("Création de sites & communication digitale", M+15, 24.5);
+
+  doc.setFont('helvetica','bold'); doc.setFontSize(20); doc.setTextColor(255,255,255);
+  doc.text("DEVIS", RIGHT, 18, { align:'right' });
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(200,210,214);
+  doc.text("N° 2026-001", RIGHT, 24, { align:'right' });
+  const today = new Date().toLocaleDateString('fr-FR');
+  doc.text("Date : " + today, RIGHT, 28.5, { align:'right' });
+
+  // ── BLOCS PRESTATAIRE / CLIENT ──
+  let y = 44;
+  const colW = (W - M*2 - 6) / 2;
+  // Prestataire
+  doc.setDrawColor(...lineC); doc.setFillColor(250,252,251);
+  doc.roundedRect(M, y, colW, 30, 2, 2, 'FD');
+  doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...eauD);
+  doc.text("PRESTATAIRE", M+4, y+6);
+  doc.setFontSize(10); doc.setTextColor(...ink);
+  doc.text("Emma Leroy - EM'MACOM", M+4, y+12);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...soft);
+  doc.text("SIRET : 979 799 350 00017", M+4, y+17.5);
+  doc.text("emmaleroypro34@gmail.fr", M+4, y+22);
+  doc.text("07 69 90 77 43", M+4, y+26.5);
+  // Client
+  const cx = M + colW + 6;
+  doc.setFillColor(250,252,251);
+  doc.roundedRect(cx, y, colW, 30, 2, 2, 'FD');
+  doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...peche);
+  doc.text("CLIENT", cx+4, y+6);
+  doc.setFontSize(10); doc.setTextColor(...ink);
+  doc.text("Cocon Pilates", cx+4, y+12);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...soft);
+  doc.text("Représentée par Emma", cx+4, y+17.5);
+  doc.text("Institut Pilates & Coffee", cx+4, y+22);
+  doc.text("Bagnols-sur-Cèze (30200)", cx+4, y+26.5);
+
+  y += 38;
+
+  // ── TABLEAU 1 : PRESTATIONS AU DÉMARRAGE ──
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...ink);
+  doc.text("PRESTATIONS - PAIEMENT UNIQUE (DÉMARRAGE)", M, y);
+  y += 2;
+
+  doc.autoTable({
+    startY: y,
+    head: [['Désignation', 'Détail', 'Montant']],
+    body: [
+      ['Site internet clientes', 'Vitrine + réservation, design sur mesure, responsive', '1 200,00 €'],
+      ['Espace de gestion', 'Agenda, clientes, caisse, statistiques (5 écrans)', '900,00 €'],
+      ['Mise en place SEO', 'Optimisation technique + 4 articles de blog', '480,00 €'],
+      ['iPad Air + accessoires', 'iPad Air 11" M4 128 Go + support + coque (neuf Apple)', '750,00 €'],
+    ],
+    foot: [['', 'Total démarrage (TTC, TVA non applicable)', '3 330,00 €']],
+    theme:'plain',
+    styles:{ fontSize:8.5, cellPadding:2.5, textColor:soft, lineColor:lineC, lineWidth:.1 },
+    headStyles:{ fillColor:eau, textColor:[255,255,255], fontStyle:'bold', fontSize:8 },
+    footStyles:{ fillColor:eauPale, textColor:ink, fontStyle:'bold', fontSize:9 },
+    columnStyles:{
+      0:{ cellWidth:48, fontStyle:'bold', textColor:ink },
+      1:{ cellWidth:'auto' },
+      2:{ cellWidth:28, halign:'right', fontStyle:'bold', textColor:ink }
+    },
+    margin:{ left:M, right:M }
+  });
+
+  y = doc.lastAutoTable.finalY + 4;
+
+  // Note iPad / Back Market
+  doc.setFont('helvetica','italic'); doc.setFontSize(7); doc.setTextColor(...muted);
+  doc.text("iPad : prix neuf Apple indiqué. Disponible moins cher en reconditionné sur Back Market, qualité équivalente.", M, y);
+
+  y += 6;
+
+  // ── TABLEAU 2 : RÉCURRENT ──
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...ink);
+  doc.text("PRESTATIONS RÉCURRENTES (FONCTIONNEMENT)", M, y);
+  y += 2;
+
+  doc.autoTable({
+    startY: y,
+    head: [['Désignation', 'Détail', 'Montant']],
+    body: [
+      ['Hébergement géré', 'Domaine, SSL, sauvegardes, supervision', '240,00 € / an'],
+      ['Maintenance & modifs', 'Mises à jour + modifications de contenu illimitées', '45,00 € / mois'],
+      ['Gestion Google Ads', 'Création, ciblage local, suivi hebdo (honoraires)', '190,00 € / mois'],
+      ['Budget pub Google', 'Versé à Google - 200€/mois au lancement puis :', '120,00 € / mois'],
+      ['Suivi SEO (option)', '1 article/mois + suivi positions - sans engagement', '90,00 € / mois'],
+    ],
+    theme:'plain',
+    styles:{ fontSize:8.5, cellPadding:2.5, textColor:soft, lineColor:lineC, lineWidth:.1 },
+    headStyles:{ fillColor:peche, textColor:[255,255,255], fontStyle:'bold', fontSize:8 },
+    columnStyles:{
+      0:{ cellWidth:48, fontStyle:'bold', textColor:ink },
+      1:{ cellWidth:'auto' },
+      2:{ cellWidth:30, halign:'right', fontStyle:'bold', textColor:ink }
+    },
+    margin:{ left:M, right:M }
+  });
+
+  y = doc.lastAutoTable.finalY + 5;
+
+  // ── ENCADRÉ COÛT MENSUEL ──
+  doc.setFillColor(...pechePale); doc.setDrawColor(...peche);
+  doc.roundedRect(M, y, W-M*2, 12, 2, 2, 'FD');
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...soft);
+  doc.text("Coût mensuel en rythme de croisière (hébergement + maintenance + Ads honoraires + budget pub) :", M+4, y+7);
+  doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...ink);
+  doc.text("355,00 € / mois", RIGHT-4, y+7.8, { align:'right' });
+
+  y += 18;
+
+  // ── MENTIONS LÉGALES ──
+  doc.setDrawColor(...lineC); doc.setLineWidth(.2);
+  doc.line(M, y, RIGHT, y);
+  y += 5;
+  doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(...muted);
+  const mentions = [
+    "Validité du devis : 30 jours à compter de la date d'émission. TVA non applicable, art. 293 B du CGI (franchise en base).",
+    "Les budgets publicitaires versés à Google sont indicatifs et ajustables à tout moment. Le suivi SEO mensuel est optionnel.",
+    "Devis à retourner daté et signé avec la mention « Bon pour accord ». Acompte de 30 % à la commande pour les prestations de création."
+  ];
+  mentions.forEach((m,i)=>{ doc.text(m, M, y + i*4, { maxWidth: W-M*2 }); });
+
+  y += mentions.length*4 + 6;
+
+  // ── SIGNATURE ──
+  doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(...ink);
+  doc.text("Bon pour accord - date et signature du client :", M, y);
+  doc.setDrawColor(...lineC);
+  doc.roundedRect(M, y+3, W-M*2, 20, 2, 2, 'D');
+
+  // ── PIED DE PAGE ──
+  const ph = doc.internal.pageSize.getHeight();
+  doc.setFillColor(...ink);
+  doc.rect(0, ph-12, W, 12, 'F');
+  doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(200,210,214);
+  doc.text("EM'MACOM - Emma Leroy · SIRET 979 799 350 00017 · emmaleroypro34@gmail.fr · 07 69 90 77 43", W/2, ph-5, { align:'center' });
+
+  doc.save('Devis_EmmaCom_CoconPilates.pdf');
+}
+</script>
+</body>
+</html>
