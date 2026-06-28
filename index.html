@@ -176,11 +176,64 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
   .devis-intro{grid-template-columns:1fr;gap:1.5rem}
   .party-r{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:1.5rem}
   .totals{grid-template-columns:1fr}
+  .surmesure-grid{grid-template-columns:1fr}
   .ads-phases{grid-template-columns:1fr}
   .line-item{grid-template-columns:1fr;gap:1rem}
   .li-price{text-align:left}
+  .li-price .lp-amount{font-size:1.7rem}
   .final{padding:2.5rem 1.5rem}
+  .hero{padding:7rem 0 3rem}
+  .section{padding:3.5rem 0}
 }
+
+/* Mobile */
+@media(max-width:560px){
+  .topnav{padding:.8rem 1rem}
+  .brand{font-size:1rem}
+  .btn-dl{padding:.55rem 1rem;font-size:.76rem}
+  .btn-dl svg{width:13px;height:13px}
+  .hero{padding:6rem 0 2.5rem}
+  .hero h1{font-size:2.1rem}
+  .hero-lead{font-size:1rem}
+  .hero-meta{gap:1.4rem}
+  .section-title{font-size:1.7rem}
+  .section-sub{font-size:.95rem;margin-bottom:2rem}
+  .mock-frame{height:260px}
+  .line-item{padding:1.2rem}
+  .li-main h4{font-size:1rem}
+  .dg-head h3{font-size:1.2rem}
+  .dg-head .dg-tag{display:none}
+  .total-card{padding:1.4rem}
+  .tc-total .tc-big{font-size:1.7rem}
+  .ads-budget{padding:1.2rem}
+  .final h2{font-size:1.6rem}
+  .final-actions{flex-direction:column}
+  .btn-light,.btn-ghost-l{width:100%;justify-content:center}
+  .pfoot{font-size:.72rem;padding:1.5rem 1rem}
+}
+
+/* Très petit mobile */
+@media(max-width:380px){
+  .hero h1{font-size:1.85rem}
+  .mock-frame{height:210px}
+  .li-detail{gap:.3rem}
+  .li-chip{font-size:.68rem}
+}
+
+/* SUR-MESURE */
+.surmesure-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.sm-col{border-radius:18px;padding:1.8rem;border:1px solid var(--line)}
+.sm-other{background:var(--white)}
+.sm-mine{background:linear-gradient(135deg,#fff,var(--eau-pale));border-color:var(--eau)}
+.sm-head{margin-bottom:1.4rem}
+.sm-tag{font-family:'Sora',sans-serif;font-size:.82rem;font-weight:700;color:var(--muted)}
+.sm-tag-on{color:var(--eau-deep)}
+.sm-list{list-style:none}
+.sm-list li{font-size:.9rem;padding:.7rem 0 .7rem 1.8rem;position:relative;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+.sm-list li:last-child{border-bottom:none}
+.sm-list li::before{position:absolute;left:0;top:.7rem;font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem}
+.sm-list li.neg::before{content:'×';color:var(--peche-deep)}
+.sm-list li.pos::before{content:'✓';color:var(--eau-deep)}
 
 /* PDF MODE */
 .pdf-mode .topnav,.pdf-mode .mock-overlay,.pdf-mode .final-actions{display:none!important}
@@ -198,6 +251,7 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
   <div class="nav-actions">
     <a href="#apercu" class="nav-link">Aperçus</a>
     <a href="#devis" class="nav-link">Le devis</a>
+    <a href="#surmesure" class="nav-link">Sur-mesure</a>
     <a href="#visibilite" class="nav-link">Visibilité</a>
     <button class="btn-dl" onclick="downloadPDF()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -255,7 +309,7 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
         <div class="mock-body">
           <span class="mock-label label-eau">Espace clientes</span>
           <h3>Le site public</h3>
-          <p>La vitrine de l'institut : présentation, cours, coffee shop et réservation en ligne, dans un design conçu pour donner envie de réserver.</p>
+          <p>La vitrine de l'institut : présentation du Reformer, formules et abonnements, coffee shop et réservation en ligne, dans un design conçu pour donner envie de réserver.</p>
           <a class="mock-cta" href="https://coconpilates-v1.vercel.app/" target="_blank" rel="noopener">Explorer le site
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -266,19 +320,19 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
       <div class="mock-card">
         <div class="browser">
           <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <div class="browser-url">coconpilatesgestion.vercel.app</div>
+          <div class="browser-url">backofficecoconpilates.vercel.app</div>
         </div>
         <div class="mock-frame">
-          <iframe src="https://coconpilatesgestion.vercel.app/" title="Espace de gestion Cocon Pilates" loading="lazy" scrolling="no"></iframe>
-          <a class="mock-overlay" href="https://coconpilatesgestion.vercel.app/" target="_blank" rel="noopener">
+          <iframe src="https://backofficecoconpilates.vercel.app/" title="Espace de gestion Cocon Pilates" loading="lazy" scrolling="no"></iframe>
+          <a class="mock-overlay" href="https://backofficecoconpilates.vercel.app/" target="_blank" rel="noopener">
             <span class="mock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Voir en grand</span>
           </a>
         </div>
         <div class="mock-body">
           <span class="mock-label label-peche">Espace gérante</span>
           <h3>L'espace de gestion</h3>
-          <p>L'outil de gestion quotidien : agenda, réservations, fiches clientes, caisse et statistiques, réunis au même endroit, accessibles sur ordinateur comme sur tablette.</p>
-          <a class="mock-cta" href="https://coconpilatesgestion.vercel.app/" target="_blank" rel="noopener">Explorer l'espace de gestion
+          <p>L'outil de gestion quotidien : agenda, réservations, fiches clientes avec solde de séances, caisse avec ticket et statistiques, réunis au même endroit, accessibles sur ordinateur comme sur tablette.</p>
+          <a class="mock-cta" href="https://backofficecoconpilates.vercel.app/" target="_blank" rel="noopener">Explorer l'espace de gestion
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
@@ -308,7 +362,7 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
         <h4>Client</h4>
         <div class="p-name">Cocon Pilates</div>
         <div class="p-line">Représentée par Emma</div>
-        <div class="p-line">Institut Pilates & Coffee</div>
+        <div class="p-line">Studio Pilates Reformer & Coffee</div>
         <div class="p-line">Bagnols-sur-Cèze (30200)</div>
         <div class="p-line">Ouverture automne 2026</div>
       </div>
@@ -325,16 +379,16 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
       <div class="line-item">
         <div class="li-main">
           <h4>Site internet clientes</h4>
-          <p>Le site vitrine complet : présentation de l'institut, des cours et du coffee shop, avec un module de réservation en ligne. Un design original « parcours en 5 temps », des animations douces et une navigation pensée pour donner envie de réserver. Entièrement adapté au mobile, à la tablette et à l'ordinateur.</p>
+          <p>Le site vitrine complet : présentation du Pilates Reformer, des cours et du coffee shop, avec une section formules et abonnements (séance à l'unité, cartes, abonnements) et un module de réservation en ligne. Un design original « parcours en 5 temps », des animations douces et une navigation pensée pour donner envie de réserver. Les contenus (textes, photos, tarifs) sont modifiables en autonomie depuis l'espace de gestion. Entièrement adapté au mobile, à la tablette et à l'ordinateur.</p>
           <div class="li-detail">
-            <span class="li-chip">Design sur mesure</span>
-            <span class="li-chip">Réservation intégrée</span>
+            <span class="li-chip">Présentation Reformer</span>
+            <span class="li-chip">Formules & abonnements</span>
+            <span class="li-chip">Réservation en ligne</span>
             <span class="li-chip">100% responsive</span>
-            <span class="li-chip">Animations premium</span>
           </div>
         </div>
         <div class="li-price">
-          <div class="lp-amount">1 200 €</div>
+          <div class="lp-amount">1 400 €</div>
           <div class="lp-unit">forfait</div>
           <span class="lp-type type-once">Une fois</span>
         </div>
@@ -343,18 +397,28 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
       <div class="line-item">
         <div class="li-main">
           <h4>Espace de gestion (back-office)</h4>
-          <p>Votre logiciel sur mesure, accessible depuis n'importe quel appareil. Il réunit cinq écrans : un tableau de bord d'accueil, un agenda des réservations, les fiches clientes, une caisse pour encaisser au comptoir (cours et coffee) et des statistiques. Conçu pour être simple à prendre en main, même sans être à l'aise avec l'informatique.</p>
+          <p>Votre logiciel sur mesure, accessible depuis n'importe quel appareil. Il réunit cinq écrans : un tableau de bord d'accueil, un agenda des réservations, les fiches clientes avec leur solde de séances, une caisse pour encaisser au comptoir (cours et coffee) avec ticket détaillé, et des statistiques. Le système de crédits est relié de bout en bout : une réservation en ligne décompte automatiquement une séance de la carte ou de l'abonnement de la cliente, et le solde se retrouve aussi bien sur son compte que sur la caisse. Une section « Mon site » permet enfin de modifier soi-même les textes, photos et tarifs du site public.</p>
           <div class="li-detail">
             <span class="li-chip">Agenda & réservations</span>
-            <span class="li-chip">Fiches clientes</span>
-            <span class="li-chip">Caisse intégrée</span>
-            <span class="li-chip">Statistiques</span>
+            <span class="li-chip">Crédits & abonnements reliés</span>
+            <span class="li-chip">Caisse + ticket</span>
+            <span class="li-chip">Éditeur « Mon site »</span>
           </div>
         </div>
         <div class="li-price">
-          <div class="lp-amount">900 €</div>
+          <div class="lp-amount">1 500 €</div>
           <div class="lp-unit">forfait</div>
           <span class="lp-type type-once">Une fois</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <h4>Une plateforme autonome</h4>
+          <p>Point essentiel de cette proposition : l'institut reste maître de son outil. Grâce à la section « Mon site », les contenus du site public (textes, photos, tarifs) ainsi que les cours, créneaux et articles de blog se modifient directement, sans intervention extérieure. L'accompagnement reste nécessaire uniquement pour les évolutions techniques de fond, non pour les mises à jour du quotidien.</p>
         </div>
       </div>
     </div>
@@ -453,6 +517,55 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
   </div>
 </section>
 
+<!-- SUR-MESURE -->
+<section class="section" id="surmesure">
+  <div class="wrap">
+    <span class="section-tag">Un choix technique réfléchi</span>
+    <h2 class="section-title">Pourquoi du sur-mesure</h2>
+    <p class="section-sub">La plateforme est développée sur mesure, et non assemblée à partir d'un outil grand public comme WordPress complété d'extensions. Ce choix a un vrai impact, à la fois sur le budget et sur la qualité.</p>
+
+    <div class="surmesure-grid">
+      <div class="sm-col sm-other">
+        <div class="sm-head">
+          <span class="sm-tag">Solution clé en main (type WordPress)</span>
+        </div>
+        <ul class="sm-list">
+          <li class="neg">Extension de réservation payante (≈ 150 €/an)</li>
+          <li class="neg">Extension d'abonnements et de crédits (≈ 200 €/an)</li>
+          <li class="neg">Extension de caisse / ticket (≈ 200 €/an)</li>
+          <li class="neg">Soit 450 à 700 €/an de licences, à vie</li>
+          <li class="neg">Des outils qui communiquent mal entre eux</li>
+          <li class="neg">Un design contraint par un thème</li>
+          <li class="neg">Une dépendance aux éditeurs et à leurs mises à jour</li>
+        </ul>
+      </div>
+      <div class="sm-col sm-mine">
+        <div class="sm-head">
+          <span class="sm-tag sm-tag-on">Votre plateforme sur mesure</span>
+        </div>
+        <ul class="sm-list">
+          <li class="pos">Aucune licence annuelle à payer</li>
+          <li class="pos">Réservation, crédits et caisse nativement reliés</li>
+          <li class="pos">Une seule base de données, un seul compte client</li>
+          <li class="pos">Le design exact validé, sans compromis</li>
+          <li class="pos">Coûts techniques au volume réel (gratuits à votre échelle)</li>
+          <li class="pos">Une plateforme qui vous appartient entièrement</li>
+          <li class="pos">Évolutive selon vos besoins, sans blocage</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:1.5rem">
+      <div class="callout-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <h4>Un investissement de départ, pas un abonnement à vie</h4>
+        <p>Le sur-mesure demande un peu plus de travail à la création, ce qui se reflète dans le prix initial. Mais contrairement à une solution à base d'extensions, il n'engendre aucun abonnement logiciel annuel. Sur la durée, c'est à la fois plus économique et plus qualitatif.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- VISIBILITE -->
 <section class="section" id="visibilite">
   <div class="wrap">
@@ -471,7 +584,7 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
       <div class="line-item">
         <div class="li-main">
           <h4>Optimisation & articles de blog</h4>
-          <p>Le référencement naturel permet d'apparaître <strong>sans publicité</strong> dans Google lorsqu'une personne recherche « pilates Bagnols-sur-Cèze » ou « coffee shop bien-être ». La prestation comprend l'optimisation technique du site (vitesse, balises, structure) puis la rédaction de <strong>4 articles de blog</strong> ciblés, qui répondent aux recherches des futures clientes et améliorent durablement le positionnement du site.</p>
+          <p>Le référencement naturel permet d'apparaître <strong>sans publicité</strong> dans Google lorsqu'une personne recherche « pilates reformer Bagnols-sur-Cèze » ou « coffee shop bien-être ». La prestation comprend l'optimisation technique du site (vitesse, balises, structure) puis la rédaction de <strong>4 articles de blog</strong> ciblés, qui répondent aux recherches des futures clientes et améliorent durablement le positionnement du site.</p>
           <div class="li-detail">
             <span class="li-chip">Optimisation technique</span>
             <span class="li-chip">4 articles rédigés</span>
@@ -567,14 +680,14 @@ h1,h2,h3,h4,.grotesk{font-family:'Sora',sans-serif;font-weight:700}
       <div class="total-card once">
         <div class="tc-label">Au démarrage - une seule fois</div>
         <div class="tc-rows">
-          <div class="tc-row"><span>Site internet clientes</span><strong>1 200 €</strong></div>
-          <div class="tc-row"><span>Espace de gestion</span><strong>900 €</strong></div>
+          <div class="tc-row"><span>Site internet clientes</span><strong>1 400 €</strong></div>
+          <div class="tc-row"><span>Espace de gestion</span><strong>1 500 €</strong></div>
           <div class="tc-row"><span>Mise en place SEO + 4 articles</span><strong>480 €</strong></div>
           <div class="tc-row"><span>iPad Air + accessoires</span><strong>750 €</strong></div>
         </div>
         <div class="tc-total">
           <span>Total démarrage</span>
-          <span class="tc-big">3 330 €</span>
+          <span class="tc-big">4 130 €</span>
         </div>
         <p class="tc-note">Paiement unique. Possibilité d'échelonner en plusieurs fois - à voir ensemble.</p>
       </div>
@@ -708,12 +821,12 @@ function downloadPDF(){
     startY: y,
     head: [['Désignation', 'Détail', 'Montant']],
     body: [
-      ['Site internet clientes', 'Vitrine + réservation, design sur mesure, responsive', '1 200,00 €'],
-      ['Espace de gestion', 'Agenda, clientes, caisse, statistiques (5 écrans)', '900,00 €'],
+      ['Site internet clientes', 'Présentation Reformer, formules/abonnements, réservation', '1 400,00 €'],
+      ['Espace de gestion', 'Agenda, clientes, crédits/abonnements, caisse + ticket, Mon site', '1 500,00 €'],
       ['Mise en place SEO', 'Optimisation technique + 4 articles de blog', '480,00 €'],
       ['iPad Air + accessoires', 'iPad Air 11" M4 128 Go + support + coque (neuf Apple)', '750,00 €'],
     ],
-    foot: [['', 'Total démarrage (TTC, TVA non applicable)', '3 330,00 €']],
+    foot: [['', 'Total démarrage (TTC, TVA non applicable)', '4 130,00 €']],
     theme:'plain',
     styles:{ fontSize:8.5, cellPadding:2.5, textColor:soft, lineColor:lineC, lineWidth:.1 },
     headStyles:{ fillColor:eau, textColor:[255,255,255], fontStyle:'bold', fontSize:8 },
